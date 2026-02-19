@@ -4,6 +4,7 @@ import helmet from "helmet";
 import morgan from "morgan";
 import packsRouter from "./routes/packs";
 import healthRouter from "./routes/health";
+import feedRouter from "./routes/feed";
 
 const app = express();
 
@@ -14,6 +15,7 @@ app.use(morgan("dev"));
 
 app.use("/health", healthRouter);
 app.use("/packs", packsRouter);
+app.use("/feed", feedRouter);
 
 app.get("/", (_req, res) => {
   res.json({ ok: true, name: "safetube-backend" });
