@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
-
+import packsRouter from "./routes/packs";
 import healthRouter from "./routes/health";
 
 const app = express();
@@ -13,6 +13,7 @@ app.use(express.json({ limit: "1mb" }));
 app.use(morgan("dev"));
 
 app.use("/health", healthRouter);
+app.use("/packs", packsRouter);
 
 app.get("/", (_req, res) => {
   res.json({ ok: true, name: "safetube-backend" });
