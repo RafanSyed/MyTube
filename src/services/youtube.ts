@@ -95,3 +95,25 @@ export async function fetchVideoCards(videoIds: string[]): Promise<VideoCard[]> 
 
   return cards;
 }
+
+export async function searchYouTubeVideoIds(query: string, max = 12) {
+  const key = requireKey();
+  const { data } = await axios.get(`${BASE}/search`, {
+    params: {
+      key,
+      part: "id",
+      q: query,
+      type: "video",
+      maxResults: max,
+      safeSearch: "strict",
+    },
+  });
+
+  const ids: string[] =
+    (data.items || [])
+      .map((it: any) => it?.id?.videoId)
+      .filter((v: any) => typeof v === "string");
+
+  return ids;
+}
+
